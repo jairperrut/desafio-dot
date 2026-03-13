@@ -1,0 +1,60 @@
+services:
+
+  questao1-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: biblioteca-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python -m questao1.main
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  questao2-chatbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chatbot-python
+    stdin_open: true 
+    tty: true 
+    environment:
+      - PYTHONUNBUFFERED=1
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    env_file:
+      - .env
+    command: python -m questao2.main
+    # command: python -m questao2.demo
+    restart: "no"
+    networks:
+      - app-network
+
+  questao3-busca:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: busca-semantica
+    volumes:
+      - ./data:/app/data
+      - model-cache:/root/.cache/torch/sentence_transformers
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python -m questao3.main
+    restart: "no"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+    name: desafio-backend-network
+
+volumes:
+  model-cache:
+    name: sentence-transformers-cache
+    driver: local

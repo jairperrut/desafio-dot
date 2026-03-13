@@ -1,0 +1,72 @@
+# .dockerignore
+# Arquivos e diretórios que não devem ser copiados para a imagem Docker
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Database (será criado no container ou volume)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Documentação (não necessária em runtime)
+*.md
+!README.md
+
+# Cache de modelos (será baixado no container)
+.cache/
+models/
+
+# Arquivos temporários
+tmp/
+temp/
+*.tmp
+
+# Builds
+build/
+dist/
+*.egg-info/
+
+# Tests (para builds de produção)
+# test_*.py
+# *_test.py
